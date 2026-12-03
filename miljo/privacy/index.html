@@ -5,52 +5,84 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miljö Privacy Policy</title>
 <meta name="description" content="Privacy policy for the Miljö Chrome extension for Salesforce.">
+<link rel="icon" href="/assets/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght,SHRP@200..500,0..100&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #ffffff;
-    --text: #1f2328;
-    --muted: #59636e;
-    --accent: #0b5cad;
-    --rule: #d8dee4;
-    --code-bg: #f3f5f7;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0f1215;
-      --text: #e6e9ec;
-      --muted: #9aa4ae;
-      --accent: #6cb6ff;
-      --rule: #2d333b;
-      --code-bg: #1b2026;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  }
-  main { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
-  h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 4px; }
-  h2 { font-size: 1.2rem; margin: 2.2em 0 0.5em; padding-top: 1.2em; border-top: 1px solid var(--rule); }
-  .meta { color: var(--muted); margin: 0 0 2em; }
-  ul { padding-left: 1.3em; }
-  li { margin: 0.3em 0; }
-  code { background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
-  a { color: var(--accent); }
-  .summary { background: var(--code-bg); border-radius: 8px; padding: 16px 20px; }
-  .summary p { margin: 0; }
-  footer { margin-top: 3em; color: var(--muted); font-size: 0.9rem; }
+/* same tokens as the homepage (design A, Vantage adapted); text unchanged from the 1 Dec 2026 policy */
+:root {
+  color-scheme: dark;
+  --color-paper: oklch(14% 0.014 240); --color-paper-2: oklch(17.5% 0.016 240);
+  --color-ink: oklch(95% 0.006 230); --color-ink-2: oklch(83% 0.012 230); --color-muted: oklch(67% 0.016 230);
+  --color-rule: oklch(27% 0.014 238); --color-rule-2: oklch(36% 0.016 238);
+  --color-accent: oklch(72% 0.13 236); --color-accent-hi: oklch(78% 0.11 232); --color-accent-ink: oklch(17% 0.03 240); --color-focus: oklch(80% 0.11 232);
+  --font-body: "Geologica", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --tick: 10px;
+  --space-sm: 12px; --space-md: 20px; --space-lg: 32px; --space-xl: 56px; --space-2xl: 96px;
+  --text-sm: 0.875rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-display: clamp(2.4rem, 1.6rem + 3vw, 4rem);
+  --dur-short: 180ms; --ease-out: cubic-bezier(.32,.72,0,1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink-2); font: 300 var(--text-md)/1.65 var(--font-body); font-variation-settings: "SHRP" 0; -webkit-font-smoothing: antialiased; }
+h1, h2 { color: var(--color-ink); font-weight: 300; font-variation-settings: "SHRP" 100; letter-spacing: -0.03em; line-height: 1.05; margin: 0; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+a { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 4px; }
+strong { font-weight: 500; color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.wrap { width: min(100% - 32px, 1180px); margin-inline: auto; }
+.nav { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.nav .wrap { display: flex; align-items: center; gap: var(--space-md); min-height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--color-ink); font-weight: 400; }
+.brand img { width: 34px; height: auto; }
+.home { margin-left: auto; font-size: var(--text-sm); color: var(--color-muted); text-decoration: none; transition: color var(--dur-short) var(--ease-out); }
+.home:hover { color: var(--color-ink); }
+.btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-md); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font: 400 var(--text-sm)/1 var(--font-body); text-decoration: none; transition: background-color var(--dur-short) var(--ease-out); }
+.btn:hover { background: var(--color-accent-hi); }
+main { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-xl); padding-block: var(--space-xl) var(--space-2xl); }
+.intro { position: sticky; top: var(--space-lg); align-self: start; }
+.intro h1 { font-size: var(--text-display); margin-bottom: var(--space-md); }
+.meta { color: var(--color-muted); font-size: var(--text-sm); }
+.doc { max-width: 66ch; }
+.ticks { position: relative; }
+.ticks::before { content: ""; position: absolute; inset: 0; pointer-events: none; border: var(--rule-hair) solid var(--color-rule-2); -webkit-mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, #000 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, #000 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); }
+.summary { background: var(--color-paper-2); padding: var(--space-lg); font-size: var(--text-lg); margin-bottom: var(--space-lg); }
+.summary p { margin: 0; }
+h2 { font-size: 1.5rem; letter-spacing: -0.02em; margin: var(--space-xl) 0 var(--space-sm); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+ul { padding-left: 1.2em; margin: 0 0 1em; }
+li { margin: 0.35em 0; }
+li::marker { color: var(--color-accent); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); padding: 0.05em 0.35em; border-radius: var(--radius-card); color: var(--color-ink); overflow-wrap: anywhere; }
+.disclaimer { margin-top: var(--space-xl); color: var(--color-muted); font-size: var(--text-sm); }
+footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-xl); font-size: var(--text-sm); color: var(--color-muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: var(--space-md) var(--space-xl); justify-content: space-between; }
+footer a { color: var(--color-ink-2); text-decoration: none; }
+footer a:hover { color: var(--color-ink); }
+@media (max-width: 860px) {
+  main { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding-top: var(--space-lg); }
+  .intro { position: static; }
+  .home { display: none; }
+  .nav .btn { margin-left: auto; }
+}
 </style>
 </head>
 <body>
-<main>
-  <h1>Miljö Privacy Policy</h1>
-  <p class="meta">Miljö: Colored Favicons &amp; Org Badges for Salesforce (Chrome extension)<br>
-    Publisher: Nordic Cloud Labs Pty Ltd · Effective date: 1 December 2026</p>
-
-  <div class="summary">
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/logo-mark.png" alt="" width="34" height="22">Nordic Cloud Labs</a>
+    <a class="home" href="/">Home</a>
+    <a class="btn" href="mailto:fredrik@nordiccloudlabs.com">Contact</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+<h1>Miljö Privacy Policy</h1>
+    <p class="meta">Miljö: Colored Favicons &amp; Org Badges for Salesforce (Chrome extension)<br>
+      Publisher: Nordic Cloud Labs Pty Ltd · Effective date: 1 December 2026</p>
+  </div>
+  <article class="doc">
+  <div class="summary ticks">
     <p><strong>In short:</strong> Miljö does not collect, transmit, sell or share any data. The only thing it stores is the look you choose for each Salesforce org, and that stays in your own Chrome browser storage. The developer never receives it.</p>
   </div>
 
@@ -103,9 +135,16 @@
   <h2>Contact</h2>
   <p>Questions about this policy: <a href="mailto:fredrik@nordiccloudlabs.com">fredrik@nordiccloudlabs.com</a></p>
 
-  <footer>
-    <p>Miljö is an independent extension and is not affiliated with or endorsed by Salesforce, Inc. Salesforce is a trademark of Salesforce, Inc.</p>
-  </footer>
+  <p class="disclaimer">
+    Miljö is an independent extension and is not affiliated with or endorsed by Salesforce, Inc. Salesforce is a trademark of Salesforce, Inc.
+  </p>
+  </article>
 </main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Nordic Cloud Labs Pty Ltd</span>
+    <a href="mailto:fredrik@nordiccloudlabs.com">fredrik@nordiccloudlabs.com</a>
+  </div>
+</footer>
 </body>
 </html>
