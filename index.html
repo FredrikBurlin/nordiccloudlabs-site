@@ -1,25 +1,274 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nordic Cloud Labs</title>
+<meta name="description" content="Salesforce implementation, development and AI-assisted delivery. Nordic Cloud Labs AB (Sweden) and Nordic Cloud Labs Pty Ltd (Australia).">
+<link rel="icon" href="assets/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght,SHRP@200..500,0..100&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#fff; --text:#1f2328; --muted:#59636e; --accent:#0b5cad; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#0f1215; --text:#e6e9ec; --muted:#9aa4ae; --accent:#6cb6ff; } }
-  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
-  main { max-width:720px; margin:0 auto; padding:64px 20px; }
-  h1 { font-size:2rem; margin:0 0 8px; }
-  p { color:var(--muted); }
-  a { color:var(--accent); }
+/* hallmark · theme: vantage (adapted: lime signal swapped for the brand's cloud blue) · vantage: terrain/steel · homepage */
+/* critique: one idea per screen; the ridge is the only picture; blue marks action only */
+:root {
+  color-scheme: dark;
+  --color-paper: oklch(14% 0.014 240); --color-paper-2: oklch(17.5% 0.016 240); --color-paper-3: oklch(21% 0.018 240);
+  --color-ink: oklch(95% 0.006 230); --color-ink-2: oklch(83% 0.012 230); --color-muted: oklch(67% 0.016 230);
+  --color-rule: oklch(27% 0.014 238); --color-rule-2: oklch(36% 0.016 238);
+  --color-accent: oklch(72% 0.13 236); --color-accent-hi: oklch(78% 0.11 232); --color-accent-ink: oklch(17% 0.03 240);
+  --color-focus: oklch(80% 0.11 232);
+  --font-display: "Geologica", ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-display);
+  --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --tick: 10px;
+  --space-xs: 8px; --space-sm: 12px; --space-md: 20px; --space-lg: 32px; --space-xl: 56px; --space-2xl: 96px; --space-3xl: 144px;
+  --text-sm: 0.875rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.75rem; --text-2xl: clamp(2rem, 1.4rem + 2.2vw, 3rem); --text-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  --dur-short: 180ms; --ease-out: cubic-bezier(.32,.72,0,1);
+  --container: 1180px;
+  --hairline-plate: var(--color-paper); --hairline-hi: var(--color-accent-hi); --hairline-edge: oklch(58% 0.03 232); --hairline-mid: oklch(36% 0.02 236); --hairline-lo: oklch(27% 0.016 238);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink-2); font: 300 var(--text-md)/1.6 var(--font-body); font-variation-settings: "SHRP" 0; -webkit-font-smoothing: antialiased; }
+html:not([data-lang="sv"]) body [lang="sv"], html[data-lang="sv"] body [lang="en"] { display: none; }
+h1, h2, h3 { color: var(--color-ink); font-family: var(--font-display); font-weight: 300; font-variation-settings: "SHRP" 100; letter-spacing: -0.035em; line-height: 1; margin: 0; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h3 { font-weight: 400; font-size: var(--text-lg); letter-spacing: -0.01em; line-height: 1.25; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.wrap { width: min(100% - 32px, var(--container)); margin-inline: auto; }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 5; background: color-mix(in oklab, var(--color-paper) 88%, transparent); backdrop-filter: blur(8px); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.nav .wrap { display: flex; align-items: center; gap: var(--space-md); min-height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--color-ink); font-weight: 400; letter-spacing: -0.01em; }
+.brand img { width: 34px; height: auto; }
+.nav ul { display: flex; gap: var(--space-md); list-style: none; margin: 0 0 0 auto; padding: 0; }
+.nav ul a { text-decoration: none; color: var(--color-muted); font-size: var(--text-sm); transition: color var(--dur-short) var(--ease-out); }
+.nav ul a:hover { color: var(--color-ink); }
+.lang { display: flex; border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-pill); padding: 2px; }
+.lang button { font: 400 var(--text-sm)/1 var(--font-body); color: var(--color-muted); background: none; border: 0; border-radius: var(--radius-pill); padding: 6px 10px; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.lang button[aria-pressed="true"] { background: var(--color-paper-3); color: var(--color-ink); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font: 400 var(--text-md)/1 var(--font-body); text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
+.btn:hover { background: var(--color-accent-hi); }
+.btn:active { transform: scale(.98); }
+.btn--line { background: transparent; color: var(--color-ink); box-shadow: inset 0 0 0 var(--rule-hair) var(--color-rule-2); }
+.btn--line:hover { background: var(--color-paper-2); }
+.btn--sm { min-height: 40px; padding: 0 var(--space-md); font-size: var(--text-sm); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-lg); align-items: center; min-height: calc(100svh - 64px); max-height: 900px; padding-block: var(--space-xl); }
+.hero h1 { font-size: var(--text-display); }
+.hero p { margin-top: var(--space-md); font-size: var(--text-lg); max-width: 32ch; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
+.figure { position: relative; }
+.figure [data-hl-stage] { width: 100%; cursor: crosshair; }
+.readout { position: absolute; right: 4%; bottom: 6%; font-size: var(--text-sm); font-weight: 400; color: var(--color-muted); font-variant-numeric: tabular-nums; white-space: pre; }
+
+/* corner ticks */
+.ticks { position: relative; }
+.ticks::before { content: ""; position: absolute; inset: 0; pointer-events: none; border: var(--rule-hair) solid var(--color-rule-2); -webkit-mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, #000 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, #000 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); }
+
+section { padding-block: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); }
+.head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-lg); align-items: end; margin-bottom: var(--space-xl); }
+.head h2 { font-size: var(--text-2xl); }
+.head p { max-width: 46ch; }
+
+/* services ledger */
+.ledger { list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.ledger li { display: grid; grid-template-columns: 5ch minmax(0, 4fr) minmax(0, 7fr); gap: var(--space-lg); padding: var(--space-lg) 0; border-bottom: var(--rule-hair) solid var(--color-rule); align-items: baseline; }
+.ledger .n { font-weight: 400; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.ledger h3 { font-size: var(--text-xl); font-weight: 300; letter-spacing: -0.025em; }
+
+/* products */
+.products { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-lg); }
+.prod { padding: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-sm); }
+.prod--lead { grid-row: span 2; background: var(--color-paper-2); padding: var(--space-xl) var(--space-lg); }
+.prod .kind { font-size: var(--text-sm); color: var(--color-muted); font-weight: 400; }
+.prod h3 { font-size: var(--text-xl); font-weight: 300; letter-spacing: -0.025em; }
+.prod--lead h3 { font-size: var(--text-2xl); }
+.prod .links { margin-top: auto; padding-top: var(--space-md); display: flex; flex-wrap: wrap; gap: var(--space-md); font-size: var(--text-sm); }
+.prod .links a { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-rule-2); text-underline-offset: 4px; transition: text-decoration-color var(--dur-short) var(--ease-out); }
+.prod .links a:hover { text-decoration-color: var(--color-accent); }
+.orgs { display: flex; gap: 6px; margin-block: var(--space-md); }
+.orgs span { flex: 1; height: 6px; border-radius: 2px; }
+
+/* about */
+.about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl); align-items: start; }
+.slot { aspect-ratio: 4/5; background: var(--color-paper-2); display: grid; place-items: center; text-align: center; color: var(--color-muted); font-size: var(--text-sm); padding: var(--space-lg); }
+.about h2 { font-size: var(--text-2xl); margin-bottom: var(--space-lg); }
+.about p + p { margin-top: var(--space-md); }
+.facts { margin-top: var(--space-lg); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+.facts dt { font-size: var(--text-sm); color: var(--color-muted); }
+.facts dd { margin: 4px 0 0; color: var(--color-ink); }
+.work { margin-top: var(--space-2xl); }
+.work-head { font-size: var(--text-xl); font-weight: 300; letter-spacing: -0.025em; margin-bottom: var(--space-lg); }
+
+/* contact */
+.contact { text-align: left; }
+.contact h2 { font-size: var(--text-display); max-width: 14ch; }
+.contact p { margin-top: var(--space-md); font-size: var(--text-lg); max-width: 40ch; }
+.mail { display: inline-block; margin-top: var(--space-lg); font-size: var(--text-xl); color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-rule-2); text-underline-offset: 6px; }
+.mail:hover { text-decoration-color: var(--color-accent); }
+
+footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-xl); font-size: var(--text-sm); color: var(--color-muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: var(--space-md) var(--space-xl); justify-content: space-between; }
+footer ul { display: flex; flex-wrap: wrap; gap: var(--space-md); list-style: none; margin: 0; padding: 0; }
+footer a { color: var(--color-ink-2); text-decoration: none; }
+footer a:hover { color: var(--color-ink); }
+
+.switcher { position: fixed; right: 16px; bottom: 16px; z-index: 9; display: flex; gap: 2px; padding: 3px; border-radius: var(--radius-pill); background: var(--color-paper-3); border: var(--rule-hair) solid var(--color-rule-2); font-size: 13px; }
+.switcher a { padding: 6px 10px; border-radius: var(--radius-pill); text-decoration: none; color: var(--color-muted); }
+.switcher a[aria-current] { background: var(--color-ink); color: var(--color-paper); }
+
+@media (max-width: 860px) {
+  .nav ul { display: none; }
+  .lang { margin-left: auto; }
+  .hero, .head, .products, .about { grid-template-columns: minmax(0, 1fr); }
+  .hero { min-height: 0; padding-top: var(--space-lg); }
+  .prod--lead { grid-row: auto; }
+  .ledger li { grid-template-columns: 3ch minmax(0, 1fr); }
+  .ledger li p { grid-column: 2; }
+  .slot { aspect-ratio: 16/10; }
+  section { padding-block: var(--space-xl); }
+}
+@media (max-width: 480px) { .nav .btn { display: none; } }
 </style>
 </head>
 <body>
-<main>
-  <h1>Nordic Cloud Labs</h1>
-  <p>Our new website is on its way.</p>
-  <p>Miljö for Salesforce: <a href="/miljo/privacy/">Privacy policy</a></p>
-  <p>Contact: <a href="mailto:fredrik@nordiccloudlabs.com">fredrik@nordiccloudlabs.com</a></p>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo-mark.png" alt="" width="34" height="22">Nordic Cloud Labs</a>
+    <ul>
+      <li><a href="#services"><span lang="en">Services</span><span lang="sv">Tjänster</span></a></li>
+      <li><a href="#products"><span lang="en">Products</span><span lang="sv">Produkter</span></a></li>
+      <li><a href="#about"><span lang="en">About</span><span lang="sv">Om</span></a></li>
+      <li><a href="#contact"><span lang="en">Contact</span><span lang="sv">Kontakt</span></a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="sv" aria-pressed="false">SV</button>
+    </div>
+    <a class="btn btn--sm" href="#contact"><span lang="en">Book a call</span><span lang="sv">Boka ett samtal</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <h1><span lang="en">Salesforce, built to fit your business.</span><span lang="sv">Salesforce, byggt för hur ni arbetar.</span></h1>
+      <p><span lang="en">Implementation, development and AI-assisted delivery from a small Nordic lab.</span><span lang="sv">Implementation, utveckling och AI-driven leverans från ett litet nordiskt labb.</span></p>
+      <div class="actions">
+        <a class="btn" href="mailto:fredrik@nordiccloudlabs.com?subject=Book%20a%20call"><span lang="en">Book a call</span><span lang="sv">Boka ett samtal</span></a>
+        <a class="btn btn--line" href="#services"><span lang="en">What I do</span><span lang="sv">Vad jag gör</span></a>
+      </div>
+    </div>
+    <div class="figure">
+      <div data-hl-stage></div>
+      <span class="readout" data-hl-read aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="head">
+        <h2><span lang="en">Three kinds of help</span><span lang="sv">Tre sorters hjälp</span></h2>
+        <p><span lang="en">Mostly Salesforce. Sometimes the processes and tools around it. Always with AI in the build where it earns its place.</span><span lang="sv">Mest Salesforce. Ibland processerna och verktygen runt omkring. Alltid med AI i bygget där det gör nytta.</span></p>
+      </div>
+      <ol class="ledger">
+        <li><span class="n">01</span><h3><span lang="en">Salesforce implementation</span><span lang="sv">Salesforce-implementation</span></h3><p><span lang="en">Start a rollout right or rescue one that stalled: data model, flows, Apex, Lightning Web Components and integrations.</span><span lang="sv">Kom igång rätt eller rädda ett projekt som fastnat: datamodell, flöden, Apex, Lightning Web Components och integrationer.</span></p></li>
+        <li><span class="n">02</span><h3><span lang="en">AI-accelerated development</span><span lang="sv">AI-accelererad utveckling</span></h3><p><span lang="en">Set up the AI workflow your team builds with: agents, templates and review gates, so a small team ships like a large one.</span><span lang="sv">Sätt upp AI-arbetsflödet ert team bygger med: agenter, mallar och granskningssteg, så att ett litet team levererar som ett stort.</span></p></li>
+        <li><span class="n">03</span><h3><span lang="en">IT and process</span><span lang="sv">IT och processer</span></h3><p><span lang="en">Untangle the tools and handoffs around your CRM: which system owns what, and who does which step.</span><span lang="sv">Red ut verktygen och överlämningarna runt ert CRM: vilket system äger vad, och vem gör vilket steg.</span></p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="wrap">
+      <div class="head">
+        <h2><span lang="en">Tools from the lab</span><span lang="sv">Verktyg från labbet</span></h2>
+        <p><span lang="en">Built for my own Salesforce work first, then shared.</span><span lang="sv">Byggda för mitt eget Salesforce-arbete först, sedan delade.</span></p>
+      </div>
+      <div class="products">
+        <article class="prod prod--lead ticks">
+          <span class="kind"><span lang="en">Chrome extension</span><span lang="sv">Chrome-tillägg</span></span>
+          <h3>Miljö for Salesforce</h3>
+          <div class="orgs" aria-hidden="true">
+            <span style="background:oklch(62% 0.14 25)"></span><span style="background:oklch(78% 0.13 85)"></span><span style="background:oklch(70% 0.12 150)"></span><span style="background:oklch(72% 0.13 236)"></span>
+          </div>
+          <p><span lang="en">Tell your Salesforce orgs apart at a glance. Each org gets its own favicon, badge and colour, so production never looks like a sandbox.</span><span lang="sv">Skilj era Salesforce-orgar åt med en blick. Varje org får egen favicon, märkning och färg, så att produktion aldrig ser ut som en sandlåda.</span></p>
+          <div class="links"><a href="miljo/privacy/"><span lang="en">Privacy policy</span><span lang="sv">Integritetspolicy</span></a></div>
+        </article>
+        <article class="prod ticks">
+          <span class="kind"><span lang="en">VS Code extension</span><span lang="sv">VS Code-tillägg</span></span>
+          <h3>Developer Todos</h3>
+          <p><span lang="en">Branch-aware todos that know a new Apex class needs a test class and a permission set. AI agents can read and tick them.</span><span lang="sv">Grenmedvetna att-göra-listor som vet att en ny Apex-klass behöver en testklass och en behörighetsuppsättning. AI-agenter kan läsa och bocka av dem.</span></p>
+          <div class="links"><a href="https://github.com/FredrikBurlin/developer-todos">GitHub</a></div>
+        </article>
+        <article class="prod ticks">
+          <span class="kind"><span lang="en">VS Code extension</span><span lang="sv">VS Code-tillägg</span></span>
+          <h3>My Branch</h3>
+          <p><span lang="en">One list of what you actually changed on this branch, ready to drag into an AI chat or a pull request. Fully local.</span><span lang="sv">En lista över vad du faktiskt ändrat på grenen, redo att dra in i en AI-chatt eller en pull request. Helt lokalt.</span></p>
+          <div class="links"><a href="https://github.com/FredrikBurlin/my-branch">GitHub</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="slot ticks"><span lang="en">Photo of Fredrik</span><span lang="sv">Foto på Fredrik</span></div>
+      <div>
+        <h2><span lang="en">A small lab, on purpose</span><span lang="sv">Ett litet labb, med avsikt</span></h2>
+        <p><span lang="en">Nordic Cloud Labs is Fredrik Burlin, a Salesforce developer working from Melbourne and Stockholm. You work with the person who designs and builds the solution, from first call to handover.</span><span lang="sv">Nordic Cloud Labs är Fredrik Burlin, Salesforce-utvecklare i Melbourne och Stockholm. Du arbetar direkt med den som designar och bygger lösningen, från första samtalet till överlämning.</span></p>
+        <p><span lang="en">Today that work runs through AI assistants such as GitHub Copilot and Amazon Kiro, with a human review on every change.</span><span lang="sv">I dag går arbetet genom AI-assistenter som GitHub Copilot och Amazon Kiro, med mänsklig granskning av varje ändring.</span></p>
+        <dl class="facts">
+          <div><dt><span lang="en">On Salesforce</span><span lang="sv">På Salesforce</span></dt><dd><span lang="en">Since 2014, in Sweden and Australia</span><span lang="sv">Sedan 2014, i Sverige och Australien</span></dd></div>
+          <div><dt><span lang="en">Certified</span><span lang="sv">Certifierad</span></dt><dd><span lang="en">Platform Developer I, Development Lifecycle and Deployment Designer, and four more</span><span lang="sv">Platform Developer I, Development Lifecycle and Deployment Designer, och fyra till</span></dd></div>
+          <div><dt><span lang="en">Education</span><span lang="sv">Utbildning</span></dt><dd><span lang="en">MSc Engineering, KTH Royal Institute of Technology</span><span lang="sv">Civilingenjör, KTH</span></dd></div>
+          <div><dt><span lang="en">Companies</span><span lang="sv">Bolag</span></dt><dd>Nordic Cloud Labs AB<br>Nordic Cloud Labs Pty Ltd</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="wrap work">
+      <h3 class="work-head"><span lang="en">Selected work</span><span lang="sv">Utvalda uppdrag</span></h3>
+      <ul class="ledger">
+        <li><span class="n">2018</span><h3>Epidemic Sound</h3><p><span lang="en">A fast global Sales Cloud rollout, plus CI/CD set up from scratch with SFDX, GitHub and CircleCI.</span><span lang="sv">En snabb global Sales Cloud-utrullning, och CI/CD uppsatt från grunden med SFDX, GitHub och CircleCI.</span></p></li>
+        <li><span class="n">2018</span><h3>NSW Environment Protection Authority</h3><p><span lang="en">A public Salesforce community built in three months, meeting web accessibility standards.</span><span lang="sv">En publik Salesforce-community byggd på tre månader, enligt standarder för webbtillgänglighet.</span></p></li>
+        <li><span class="n">2016</span><h3><span lang="en">Payments startup</span><span lang="sv">Betalningsstartup</span></h3><p><span lang="en">A custom CPQ in Lightning, a partner self-service page and a Zendesk integration on AWS Lambda.</span><span lang="sv">En egen CPQ i Lightning, en självservicesida för partner och en Zendesk-integration på AWS Lambda.</span></p></li>
+        <li><span class="n">2014</span><h3>Fluido</h3><p><span lang="en">Salesforce solutions for more than 25 Nordic customers as a senior developer.</span><span lang="sv">Salesforce-lösningar för fler än 25 nordiska kunder som senior utvecklare.</span></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <h2><span lang="en">Tell me what is stuck.</span><span lang="sv">Berätta vad som har fastnat.</span></h2>
+      <p><span lang="en">A thirty-minute call is usually enough to know whether I can help.</span><span lang="sv">Ett halvtimmes samtal räcker oftast för att veta om jag kan hjälpa till.</span></p>
+      <div class="actions">
+        <a class="btn" href="mailto:fredrik@nordiccloudlabs.com?subject=Book%20a%20call"><span lang="en">Book a call</span><span lang="sv">Boka ett samtal</span></a>
+      </div>
+      <a class="mail" href="mailto:fredrik@nordiccloudlabs.com">fredrik@nordiccloudlabs.com</a>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <span><span lang="en">© 2026 Nordic Cloud Labs Pty Ltd</span><span lang="sv">© 2026 Nordic Cloud Labs AB</span></span>
+    <ul>
+      <li><a href="miljo/privacy/"><span lang="en">Miljö privacy policy</span><span lang="sv">Miljö integritetspolicy</span></a></li>
+      <li><a href="https://github.com/FredrikBurlin">GitHub</a></li>
+      <li><a href="mailto:fredrik@nordiccloudlabs.com">fredrik@nordiccloudlabs.com</a></li>
+    </ul>
+  </div>
+</footer>
+
+
+<script src="assets/site.js"></script>
+<script src="hl/kernel.js"></script>
+<script src="hl/fjall.js"></script>
 </body>
 </html>
